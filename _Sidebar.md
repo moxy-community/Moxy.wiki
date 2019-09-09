@@ -16,4 +16,4 @@
 * [Android Studio Templates](https://github.com/moxy-community/Moxy/wiki/Android-Studio-Templates)
 * [FAQ](https://github.com/moxy-community/Moxy/wiki/FAQ)
 * [Changelog](https://github.com/moxy-community/Moxy/releases)
-* [Migration guide (1.x.x to 2.x.x)](https://github.com/moxy-community/Moxy/wiki/Migration-Guide-1-to-2)
+* [Migration guide (1.x.x to 2.x.x)](Migration-Guide-(1.x.x-to-2.x.x))
