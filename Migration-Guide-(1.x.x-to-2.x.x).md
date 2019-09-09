@@ -52,7 +52,7 @@ If you do have `WEAK` or `GLOBAL` Presenters... well, you should get rid of them
 
 `GLOBAL` presenter is used to share a Presenter across multiple Views. This is a bad practice because a Presenter should not be responsible for holding some global app state, it is a responsibility of a Model layer. If you want a global state, use some shared part of a Model and observe its state in regular Presenters.
 
-`WEAK` presenters are referenced with `WeakReference` and get collected by GC. I can't imagine a valid use-case for them, but if you can — feel free to submit an issue.
+`WEAK` presenters are referenced with `WeakReference` and get collected by GC. This can be the cause of undefined behavior, and there is hardly a valid use-case for `WEAK` presenters which couldn't be implemented with regular presenters. You should be fine just using the regular presenters instead of `WEAK`.
 
 ## 4. Define a Strategy for all `View` methods
 
