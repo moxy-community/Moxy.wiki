@@ -1,5 +1,3 @@
-# Migration Guide: 1.x.x to 2.x.x
-
 This guide will teach you how to migrate to the new version of Moxy and keep all your code working. You can also check out the full changelog (TODO add link).
 
 Version 2 of Moxy introduces some breaking changes:
