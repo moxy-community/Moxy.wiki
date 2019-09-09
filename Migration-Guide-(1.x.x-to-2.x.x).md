@@ -4,15 +4,15 @@ Version 2 of Moxy introduces some breaking changes:
 
 1. Artifacts group name changed from `com.arello-mobile` to `com.github.moxy-community`.
 2. Package changed from `com.arellomobile.mvp` to `moxy`.
-3. No more default strategy for your `View` methods. 
-4. `MoxyReflector` is not generated anymore, so `moxyReflectorPackage` compiler option is not needed.
-5. No more `WEAK` and `GLOBAL` presenters. They are considered antipatterns and removed from Moxy.
+3. No more `WEAK` and `GLOBAL` presenters. They are considered anti-patterns and removed from Moxy.
+4. No more default strategy for your `View` methods. 
+5. `MoxyReflector` is not generated anymore, so `moxyReflectorPackage` compiler option is not needed.
 
 Here is what you have to do to support these changes.
 
 ## 1. Update Gradle dependencies
 
-If you are already using moxy-community, start from step 3.
+If you are already using moxy-community, skip this and start from step 4.
 
 Gradle dependencies now have different names. The minimum setup is:
 
@@ -24,6 +24,8 @@ annotationProcessor "com.github.moxy-community:moxy-compiler:$moxyVersion"
 Please refer to the [readme](https://github.com/moxy-community/Moxy) for full artifact list and the latest Moxy version.
 
 ## 2. Change base package name
+
+If you are already using moxy-community, skip this and start from step 4.
 
 All Moxy dependencies now have different package name: instead of `com.arellomobile.mvp` it's just `moxy`. This means that all your imports that looked like that:
 
@@ -39,7 +41,19 @@ import moxy.MvpPresenter;
 
 The easiest way to do this is to perform a full-text search-and-replace (`Ctrl+Shift+R` for "Replace in Path" action in Android Studio).
 
-## 3. Define a Strategy for all `View` methods
+## 3. Remove all `WEAK` and `GLOBAL` Presenters
+
+If you are already using moxy-community, skip this and start from step 4.
+
+If you don't have `WEAK` or `GLOBAL` Presenters in your app, also skip to step 4.
+
+If you do have `WEAK` or `GLOBAL` Presenters... well, you should get rid of them :) These kinds of Presenters were an experiment and are now considered an anti-pattern.
+
+`GLOBAL` presenter is used to share a Presenter across multiple Views. This is a bad practice because a Presenter should not be responsible for holding some global app state, it is a responsibility of Model layer. If you want a global state, use some shared part of Model, and observe its state in regular Presenters.
+
+`WEAK` presenter TODO.
+
+## 4. Define a Strategy for all `View` methods
 
 The `AddToEndStrategy` used to be the default Strategy in Moxy 1. According to our users, it was a pretty controversial decision. Many users considered `AddToEndSingleStrategy` to be a better choice for a default Strategy, but there were adepts for almost all Strategies that Moxy had. So we decided to leave the choice of a default Strategy to you, and removed the built-in default startegy completely.
 
@@ -91,12 +105,26 @@ Please remove the `enableEmptyStrategyHelper` option when you're done, the compi
 
 ### Option B: fall back to the old behavior
 
-TBD
+If you like having a default Strategy for your `View` methods — don't worry, you can still have one!
 
-## 4. Remove `moxyReflectorPackage` compiler option
+To enable default strategy, use this compiler option:
 
-TBD
+```gradle
+disableEmptyStrategyCheck: 'true'
+```
 
-## 5. Remove all `WEAK` and `GLOBAL` Presenters
+The default strategy will be `AddToEndSingleStrategy`, because it is the most common strategy according to our users.
 
-TBD
+You can change the default strategy to your own preference with another compiler option:
+
+```gradle
+defaultMoxyStrategy: 'moxy.viewstate.strategy.OneExecutionStateStrategy'
+```
+
+Note that you have to pass a fully qualified class name of the strategy annotation class.
+
+## 5. Remove `moxyReflectorPackage` compiler option
+
+This is an easy one, just remove the `moxyReflectorPackage` compiler option. It's not needed anymore and not supported. Instead of generating `MoxyReflector` Moxy now uses a tiny bit of reflection.
+
+**That's it, you're good to go! May the Force of MVP be with you!**
