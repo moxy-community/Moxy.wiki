@@ -27,7 +27,8 @@ Please refer to the [readme](https://github.com/moxy-community/Moxy) for full ar
 
 If you are already using moxy-community, skip this and start from step 4.
 
-All Moxy dependencies now have different package name: instead of `com.arellomobile.mvp` it's just `moxy`. This means that all your imports that looked like that:
+All Moxy dependencies now have different package name: instead of `com.arellomobile.mvp` it's just `moxy`. This means 
+all your imports that looked like that:
 
 ```java
 import com.arellomobile.mvp.MvpPresenter;
@@ -49,13 +50,13 @@ If you don't have `WEAK` or `GLOBAL` Presenters in your app, also skip to step 4
 
 If you do have `WEAK` or `GLOBAL` Presenters... well, you should get rid of them :) These kinds of Presenters were an experiment and are now considered an anti-pattern.
 
-`GLOBAL` presenter is used to share a Presenter across multiple Views. This is a bad practice because a Presenter should not be responsible for holding some global app state, it is a responsibility of Model layer. If you want a global state, use some shared part of Model, and observe its state in regular Presenters.
+`GLOBAL` presenter is used to share a Presenter across multiple Views. This is a bad practice because a Presenter should not be responsible for holding some global app state, it is a responsibility of a Model layer. If you want a global state, use some shared part of a Model and observe its state in regular Presenters.
 
-`WEAK` presenters are referenced to with `WeakReference`, and get collected by GC. I can't imagine a valid use-case for them, but if you can — feel free to submit an issue.
+`WEAK` presenters are referenced with `WeakReference` and get collected by GC. I can't imagine a valid use-case for them, but if you can — feel free to submit an issue.
 
 ## 4. Define a Strategy for all `View` methods
 
-The `AddToEndStrategy` used to be the default Strategy in Moxy 1. According to our users, it was a pretty controversial decision. Many users considered `AddToEndSingleStrategy` to be a better choice for a default Strategy, but there were adepts for almost all Strategies that Moxy had. So we decided to leave the choice of a default Strategy to you, and removed the built-in default startegy completely.
+The `AddToEndStrategy` used to be the default Strategy in Moxy 1. According to our users, it was a pretty controversial decision. Many users considered `AddToEndSingleStrategy` to be a better choice for a default Strategy, but there were adepts for almost all Strategies that Moxy had. So we decided to leave the choice of a default Strategy to you and removed the built-in default Strategy completely.
 
 Let's sum it up:
 
@@ -64,11 +65,11 @@ Let's sum it up:
 
 You have several options to deal with this.
 
-### Option A (recommended): support the new behavior
+### Option A (recommended): support the new behaviour
 
 You just have to specify a Strategy for each method of your `View` interfaces with `@StateStrategyType` annotation.
 
-In case you forget to provide a Strategy for some method, compilation will fail with an error message telling you which View contains non-annotated methods.
+In case you've forgot to provide a Strategy for some method, compilation will fail with an error message telling you which View contains non-annotated methods.
 
 To make the migration easier you can temporarily enable a migration helper with a compiler option:
 
@@ -103,19 +104,19 @@ What does `enableEmptyStrategyHelper` option do? It collects all errors associat
 
 Please remove the `enableEmptyStrategyHelper` option when you're done, the compilation will be a bit faster.
 
-### Option B: fall back to the old behavior
+### Option B: fall back to the old behaviour
 
 If you like having a default Strategy for your `View` methods — don't worry, you can still have one!
 
-To enable default strategy, use this compiler option:
+To enable default Strategy use this compiler option:
 
 ```gradle
 disableEmptyStrategyCheck: 'true'
 ```
 
-The default strategy will be `AddToEndSingleStrategy`, because it is the most common strategy according to our users.
+The default Strategy will be `AddToEndSingleStrategy`, because it is the most common strategy according to our users.
 
-You can change the default strategy to your own preference with another compiler option:
+You can set the default Strategy to your own preference with another compiler option:
 
 ```gradle
 defaultMoxyStrategy: 'moxy.viewstate.strategy.OneExecutionStateStrategy'
