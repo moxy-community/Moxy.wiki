@@ -12,6 +12,8 @@ Here is what you have to do to support these changes.
 
 ## 1. Update Gradle dependencies
 
+If you are already using moxy-community, start from step 3.
+
 Gradle dependencies now have different names. The minimum setup is:
 
 ```gradle
@@ -60,7 +62,30 @@ To make the migration easier you can temporarily enable a migration helper with 
 enableEmptyStrategyHelper : 'true'
 ```
 
-It collects all errors associated with an empty strategy in one generated class called `EmptyStrategyHelper`. With this class you can easily navigate to all methods with a missing Strategy annotation.
+You can specify Moxy compiler options in your `build.gradle` file like that:
+
+```gradle
+android {
+    ...
+    defaultConfig {
+        ...
+        javaCompileOptions {
+            annotationProcessorOptions {
+                arguments = [
+                    // here go the options for Moxy compiler
+                    enableEmptyStrategyHelper: 'true',
+                    ...
+                ]
+            }
+        }
+    }
+    ...
+}
+```
+
+For a complete example check out the [build.gradle file of the sample project](https://github.com/moxy-community/Moxy/blob/develop/sample-app/build.gradle).
+
+What does `enableEmptyStrategyHelper` option do? It collects all errors associated with an empty strategy in a generated class called `EmptyStrategyHelper`. With this class you can easily navigate to all methods with a missing Strategy annotation.
 
 Please remove the `enableEmptyStrategyHelper` option when you're done, the compilation will be a bit faster.
 
