@@ -1,4 +1,4 @@
-This guide will teach you how to migrate to the new version of Moxy and keep all your code working. You can also check out the full changelog (TODO add link).
+This guide will teach you how to migrate to the new version of Moxy and keep all your code working. You can also check out the [full changelog](https://github.com/moxy-community/Moxy/blob/develop/CHANGELOG.md).
 
 Version 2 of Moxy introduces some breaking changes:
 
@@ -51,7 +51,7 @@ If you do have `WEAK` or `GLOBAL` Presenters... well, you should get rid of them
 
 `GLOBAL` presenter is used to share a Presenter across multiple Views. This is a bad practice because a Presenter should not be responsible for holding some global app state, it is a responsibility of Model layer. If you want a global state, use some shared part of Model, and observe its state in regular Presenters.
 
-`WEAK` presenter TODO.
+`WEAK` presenters are referenced to with `WeakReference`, and get collected by GC. I can't imagine a valid use-case for them, but if you can — feel free to submit an issue.
 
 ## 4. Define a Strategy for all `View` methods
 
