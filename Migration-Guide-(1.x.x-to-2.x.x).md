@@ -127,5 +127,6 @@ Note that you have to pass a fully qualified class name of the strategy annotati
 ## 5. Remove `moxyReflectorPackage` compiler option
 
 This is an easy one, just remove the `moxyReflectorPackage` compiler option. It's not needed anymore and not supported. Instead of generating `MoxyReflector` Moxy now uses a tiny bit of reflection.
+So @RegisterMoxyReflectorPackages annotation is obsolete and should be removed
 
 **That's it, you're good to go! May the Force of MVP be with you!**
