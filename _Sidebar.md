@@ -1,6 +1,7 @@
 * [Home](https://github.com/moxy-community/Moxy/wiki)
 * [Causes of Moxy](https://github.com/moxy-community/Moxy/wiki/Causes-of-Moxy)
 * [Getting started](https://github.com/moxy-community/Moxy/wiki/Getting-started)
+* [Articles and videos](https://github.com/moxy-community/Moxy/wiki/Articles-and-video)
 * How to's
     * [Simple async](https://github.com/moxy-community/Moxy/wiki/Simple-Async)
     * [Async with timer](https://github.com/moxy-community/Moxy/wiki/Simple-Async-with-Timer)
