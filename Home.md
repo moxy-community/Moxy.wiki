@@ -20,17 +20,4 @@ What's happened here:
 1. _ViewState_ sends queue of saved commands to new/recreate _View_
 1. New/recreated _View_ brings itself into a state specified in the commands ![red_circle](https://habrastorage.org/files/91e/beb/65c/91ebeb65c4d9493c8c20e11e97ef34ed.png) and ![green_circle](https://habrastorage.org/files/9f6/1c6/dc2/9f61c6dc2ef54449855d2011bd5b8386.png)
 
-# References
-[_EN_] [Android without Lifecycle: MPVsV approach with Moxy](https://medium.com/@xanderblinov/6a3ae33521e)<br />
-[_EN_] [MVP on steroids - how we force the robot to write code for you](https://medium.com/@xanderblinov/mvp-on-steroids-how-we-force-the-robot-to-write-code-for-you-56fbc8ecefce#.5btn77voh)<br />
-
-[_RU_] [Moxy — реализация MVP под Android с щепоткой магии](https://habrahabr.ru/post/276189/)<br />
-[_RU_] [Android в лицах — выпуск про Moxy (youtube)](https://www.youtube.com/watch?v=eZyoJkmxGHE&t=)<br />
-[_RU_] [Moxy. Из чего состоит и как этим пользоваться (youtube)](https://www.youtube.com/watch?v=KZ0j2K9VAf8)<br />
-[_RU_] [Moxy. Как правильно пользоваться? (youtube)](https://www.youtube.com/watch?v=KoYX-6CYi3Q)<br />
-[_RU_] [MVP на стероидах: заставляем робота писать код за вас](https://habrahabr.ru/company/redmadrobot/blog/305798/)<br />
-[_RU_] [Moxy. Из чего состоит и как этим пользоваться (slideshare)](http://www.slideshare.net/YuriShmakov/moxy)<br />
-[_RU_] [MVP, Moxy. Как правильно пользоваться (slideshare)](http://www.slideshare.net/YuriShmakov/mvp-moxy)<br />
-[_RU_] [Стратегии в Moxy (часть 1)](https://habrahabr.ru/company/redmadrobot/blog/325816/)<br />
-[_RU_] [Стратегии в Moxy (часть 2)](https://habrahabr.ru/company/redmadrobot/blog/341108/)<br />
-
+# [References](https://github.com/moxy-community/Moxy/wiki/Articles-and-video)
