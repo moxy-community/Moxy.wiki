@@ -6,7 +6,7 @@
     * [Simple async](https://github.com/moxy-community/Moxy/wiki/Simple-Async)
     * [Async with timer](https://github.com/moxy-community/Moxy/wiki/Simple-Async-with-Timer)
     * [Async with AlertDialog](https://github.com/moxy-community/Moxy/wiki/Simple-Async-with-AlertDialog)
-    * [Async with Vew Inflate](https://github.com/moxy-community/Moxy/wiki/Async-with-Vew-Inflate)
+    * [Async with View Inflate](https://github.com/moxy-community/Moxy/wiki/Async-with-Vew-Inflate)
     * [CustomView as MvpView](https://github.com/moxy-community/Moxy/wiki/CustomView-as-MvpView)
     * [Custom Presenter constuructor](https://github.com/moxy-community/Moxy/wiki/Custom-Presenter-constuructor)
 * Components
