@@ -1,36 +1,78 @@
 ## Getting Moxy
 
-Firstly, add base Moxy module and compiler module in dependencies:
+First, add the base Moxy module and the compiler module to your `app/build.gradle` `dependencies` block.
+
+Please replace `$moxyVersion` with the latest version number: [ ![Bintray](https://api.bintray.com/packages/moxy-community/maven/moxy/images/download.svg) ](https://bintray.com/moxy-community/maven/moxy/_latestVersion)
+
+### Base modules integration:
+#### Java
 ```groovy
 dependencies {
-  ...
-  compile 'com.arello-mobile:moxy:1.4.5'
-  annotationProcessor 'com.arello-mobile:moxy-compiler:1.4.5'
+  // ...
+  implementation "com.github.moxy-community:moxy:$moxyVersion"
+  annotationProcessor "com.github.moxy-community:moxy-compiler:$moxyVersion"
+}
+```
+#### Kotlin
+```groovy
+apply plugin: 'kotlin-kapt'
+// ...
+dependencies {
+  // ...
+  implementation "com.github.moxy-community:moxy:$moxyVersion"
+  kapt "com.github.moxy-community:moxy-compiler:$moxyVersion"
 }
 ```
 
-Base Moxy module will be provide all the usual components, such as `MvpPresenter`, `MvpView`, `MvpDelegate` and so on.
+Base Moxy module provides all basic components, such as `MvpPresenter`, `MvpView`, `MvpDelegate` and so on.
 
 Compiler will be generate code:
 - for `MvpPresenter` creation and injection
 - of `ViewState`
 - for injection `ViewState` to `Presenter`
 
-These modules enough to remove boilerplate code.
-
-Secondly, for additional base view classes `MvpActivity` and `MvpFragment` add this:
+### Default android module
+For additional base view classes `MvpActivity` and `MvpFragment` add this:
 ```groovy
-dependencies {
-  ...
-  compile 'com.arello-mobile:moxy-android:1.4.5'
+implementation "com.github.moxy-community:moxy-android:$moxyVersion"
+```
+### AppCompat module
+If you are using AppCompat, you'll need `MvpAppCompatActivity` and `MvpAppCompatFragment` classes. Add this:
+```groovy
+implementation "com.github.moxy-community:moxy-app-compat:$moxyVersion"
+```
+### AndroidX module
+If you're using AndroidX, you'll need a different implementation for `MvpAppCompatActivity` and `MvpAppCompatFragment` classes. Use this one:
+```groovy
+implementation "com.github.moxy-community:moxy-androidx:$moxyVersion"
+```
+### AndroidX (Google material) module
+If you're using Google material, use `MvpBottomSheetDialogFragment` and add this:
+```groovy
+implementation "com.github.moxy-community:moxy-material:$moxyVersion"
+```
+### Kotlin extensions
+Declare presenters in your views using property delegate:
+```kotlin
+class MyFragment: MvpFragment() {
+    ...
+    private val presenter by moxyPresenter { presenterProvider.get() }
+    ...
 }
 ```
-If you planing to use AppCompat, then you can use `MvpAppCompatActivity` and `MvpAppCompatFragment`. For this add `moxy-app-compat` module instead of `moxy-android`:
-```groovy
-dependencies {
-  ...
-  compile 'com.arello-mobile:moxy-app-compat:1.4.5'
+Launch coroutines in presenter scope:
+```kotlin
+class MyPresenter : MvpPresenter<MvpView>() {
+    override fun onFirstViewAttach() {
+        presenterScope.launch {
+            // Coroutine that will be canceled when presenter is destroyed
+        }
+    }
 }
+```
+To use `MvpDelegateHolder.moxyPresenter` and `MvpPresenter.presenterScope`, add this:
+```groovy
+implementation "com.github.moxy-community:moxy-ktx:$moxyVersion"
 ```
 
 ## Hello world
