@@ -16,5 +16,6 @@
 * [Moxy & Kotlin](https://github.com/moxy-community/Moxy/wiki/Moxy-and-Kotlin)
 * [Android Studio Templates](https://github.com/moxy-community/Moxy/wiki/Android-Studio-Templates)
 * [FAQ](https://github.com/moxy-community/Moxy/wiki/FAQ)
-* [Changelog](https://github.com/moxy-community/Moxy/releases)
+* [Changelog](https://github.com/moxy-community/Moxy/blob/develop/CHANGELOG.md)
+* [Releases](https://github.com/moxy-community/Moxy/releases)
 * [Migration guide (1.x.x to 2.x.x)](Migration-Guide-(1.x.x-to-2.x.x))
