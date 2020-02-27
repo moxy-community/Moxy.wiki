@@ -122,7 +122,7 @@ public interface HelloWorldView extends MvpView {
 
 ```java
 // Here we specify that this presenter works with HelloWorldView.
-`@InjectViewState`
+@InjectViewState
 public class HelloWorldPresenter extends MvpPresenter<HelloWorldView> {
 
     public HelloWorldPresenter() {
