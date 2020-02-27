@@ -23,6 +23,23 @@ annotationProcessor "com.github.moxy-community:moxy-compiler:$moxyVersion"
 
 Please refer to the [readme](https://github.com/moxy-community/Moxy) for full artifact list and the latest Moxy version.
 
+Moxy uses [Java 8 features](https://developer.android.com/studio/write/java8-support), so you also need to specify source and target compatibility for each module that uses Moxy:
+
+```groovy
+android {
+  ...
+  // For Java projects
+  compileOptions {
+    sourceCompatibility JavaVersion.VERSION_1_8
+    targetCompatibility JavaVersion.VERSION_1_8
+  }
+  // For Kotlin projects
+  kotlinOptions {
+    jvmTarget = "1.8"
+  }
+}
+```
+
 ## 2. Change base package name
 
 If you are already using moxy-community, skip this and start from step 4.
