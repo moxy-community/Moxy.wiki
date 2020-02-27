@@ -26,10 +26,10 @@ dependencies {
 
 Base Moxy module provides all basic components, such as `MvpPresenter`, `MvpView`, `MvpDelegate` and so on.
 
-Compiler will be generate code:
-- for `MvpPresenter` creation and injection
-- of `ViewState`
-- for injection `ViewState` to `Presenter`
+The compiler will generate code for:
+- `Presenter` creation and injection
+- `ViewState` implementation
+- injection of `ViewState` to `Presenter`
 
 Moxy uses [Java 8 features](https://developer.android.com/studio/write/java8-support), so you also need to specify source and target compatibility for each Module that uses Moxy:
 
@@ -53,23 +53,32 @@ For additional base view classes `MvpActivity` and `MvpFragment` add this:
 ```groovy
 implementation "com.github.moxy-community:moxy-android:$moxyVersion"
 ```
-### AppCompat module
-If you are using AppCompat, you'll need `MvpAppCompatActivity` and `MvpAppCompatFragment` classes. Add this:
-```groovy
-implementation "com.github.moxy-community:moxy-app-compat:$moxyVersion"
-```
+
 ### AndroidX module
+
 If you're using AndroidX, you'll need a different implementation for `MvpAppCompatActivity` and `MvpAppCompatFragment` classes. Use this one:
 ```groovy
 implementation "com.github.moxy-community:moxy-androidx:$moxyVersion"
 ```
-### AndroidX (Google material) module
+
+### AppCompat module
+
+If you are using AppCompat, you'll need `MvpAppCompatActivity` and `MvpAppCompatFragment` classes. Add this:
+```groovy
+implementation "com.github.moxy-community:moxy-app-compat:$moxyVersion"
+```
+
+### [Material Components](https://github.com/material-components/material-components-android) module
+
 If you're using Google material, use `MvpBottomSheetDialogFragment` and add this:
 ```groovy
 implementation "com.github.moxy-community:moxy-material:$moxyVersion"
 ```
+
 ### Kotlin extensions
+
 Declare presenters in your views using property delegate:
+
 ```kotlin
 class MyFragment: MvpFragment() {
     ...
@@ -77,7 +86,9 @@ class MyFragment: MvpFragment() {
     ...
 }
 ```
+
 Launch coroutines in presenter scope:
+
 ```kotlin
 class MyPresenter : MvpPresenter<MvpView>() {
     override fun onFirstViewAttach() {
@@ -87,57 +98,84 @@ class MyPresenter : MvpPresenter<MvpView>() {
     }
 }
 ```
+
 To use `MvpDelegateHolder.moxyPresenter` and `MvpPresenter.presenterScope`, add this:
+
 ```groovy
 implementation "com.github.moxy-community:moxy-ktx:$moxyVersion"
 ```
 
 ## Hello world
-The simplest use of Moxy is as follows:
 
-### Create _View_ interface
+Here is a super simple example of Moxy-powered screen:
+
+### _View_ interface
+
 ```java
 public interface HelloWorldView extends MvpView {
-	void showMessage(int message);
+    @AddToEndSingle
+    void showMessage(String message);
 }
 ```
-This allow _Presenter_ to know, what _View_ can do.
 
-### Create _Presenter_
+### _Presenter_
+
 ```java
-@InjectViewState
+// Here we specify that this presenter works with HelloWorldView.
+`@InjectViewState`
 public class HelloWorldPresenter extends MvpPresenter<HelloWorldView> {
-	public HelloWorldPresenter() {
-		getViewState().showMessage(R.string.hello_world);
-	}
+
+    public HelloWorldPresenter() {
+    }
+
+    // this method is called when a HelloWorldView implementation (HelloWorldActivity)
+    // is attached to this presenter for the first time.
+    @Override
+    public void onFirstViewAttach() {
+        // don't worry about nullability of getViewState() – it's always non-null
+        getViewState().showMessage("Hello, world!");
+    }
 }
 ```
-Here we determine that `Presenter` will be work with`HelloWorldView`. And that _Presenter_ sends _Command_ `showMessage` ASAP. Also, `@InjectViewState` will **generate** _ViewState_-class for `HelloWorldView`, will **create** new instance of this _ViewState_ and will **inject** this instance to _Presenter_. And then you can don't worry about nullability of `getViewState()` – it's always not-null.
 
-### Implementation of _View_
+`@InjectViewState` annotation does several things:
+
+- **generates** _ViewState_-class for `HelloWorldView`
+- **creates** a new instance of this _ViewState_ 
+- **injects** this instance to `HelloWorldPresenter`. 
+
+### _View_ implementation
 ```java
 public class HelloWorldActivity extends MvpAppCompatActivity implements HelloWorldView {
 
-	@InjectPresenter
-	HelloWorldPresenter mHelloWorldPresenter;
+    @InjectPresenter
+    HelloWorldPresenter presenter;
 
-	private TextView mHelloWorldTextView;
+    private TextView helloWorldTextView;
 
-	@Override
-	protected void onCreate(Bundle savedInstanceState) {
-		super.onCreate(savedInstanceState);
-		setContentView(R.layout.activity_hello_world);
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_hello_world);
 
-		mHelloWorldTextView = ((TextView) findViewById(R.id.activity_hello_world_text_view_message));
-	}
+        helloWorldTextView = findViewById(R.id.activity_hello_world_text_view_message);
+    }
 
-	@Override
-	public void showMessage(int message) {
-		mHelloWorldTextView.setText(message);
-	}
+    @Override
+    public void showMessage(String message) {
+        helloWorldTextView.setText(message);
+    }
 }
 ```
-This `HelloWorldActivity` extends `MvpAppCompatActivity`. This allow to much simply inject _Presenter_ to this `Activity`. Also, this removes from us liable for processing lifecycle callbacks. Next we inject `HelloWorldPresenter` to this `Activity`. We should not worry about instance of this _Presenter_. Regardless of _Activity_ will be restarted, here will be injected same instance of HelloWorldPresenter.
+
+`HelloWorldActivity` extends `MvpAppCompatActivity`, which handles the Activity lifecycle callbacks, so you don't have to worry about them.
+
+`@InjectPresenter` handles the creation of `HelloWorldPresenter` and injects it to `HelloWorldActivity`. When the `HelloWorldActivity` is recreated, the same instance of `HelloWorldPresenter` will be retained and injected to the new instance of `HelloWorldActivity`.
+
+`@AddToEndSingle` annotation is one of several Strategy annotations. This one means that the latest call of `showMessage(...)` method will be replayed after the `HelloWorldActivity` is recreated, so its state is restored after the configuration change, e.g. screen rotation.
 
 ## Run
-Thats all! Next you should build and run project. You shouldn't worry about communications between MVP-components. Moxy do it. Moxy generate boilerplate code. Moxy will take care of lifecycle Android components. You should write only logic and UI. No more =)
+
+That's it, you're ready to build and run your project! Don't worry about communications between MVP components, Moxy does it for you. Moxy generates boilerplate code, takes care of the  Android components' lifecycle. You just write your presentation logic and the beautiful UI. 
+
+Enjoy!
