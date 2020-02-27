@@ -33,7 +33,7 @@ Compiler will be generate code:
 
 Moxy uses [Java 8 features](https://developer.android.com/studio/write/java8-support), so you also need to specify source and target compatibility for each Module that uses Moxy:
 
-```
+```groovy
 android {
   ...
   // For Java projects
