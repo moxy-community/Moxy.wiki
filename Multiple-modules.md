@@ -25,7 +25,8 @@ Don't forget about Java 8:
 
 ```groovy
 android {
-  ...
+  // ...
+
   // For Java-only projects use only this
   compileOptions {
     sourceCompatibility JavaVersion.VERSION_1_8
