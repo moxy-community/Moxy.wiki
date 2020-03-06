@@ -36,12 +36,13 @@ Moxy uses [Java 8 features](https://developer.android.com/studio/write/java8-sup
 ```groovy
 android {
   ...
-  // For Java projects
+  // For Java-only projects use only this
   compileOptions {
     sourceCompatibility JavaVersion.VERSION_1_8
     targetCompatibility JavaVersion.VERSION_1_8
   }
-  // For Kotlin projects
+
+  // For Kotlin and mixed projects also add this
   kotlinOptions {
     jvmTarget = "1.8"
   }
